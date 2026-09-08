@@ -12,6 +12,8 @@ interface PriceData {
 
 type PricesById = Record<string, PriceData>
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 function formatPrice(value: number) {
   return value.toLocaleString('en-US', {
     style: 'currency',
@@ -30,10 +32,7 @@ function Markets() {
 
     async function fetchPrices() {
       try {
-        const ids = marketAssets.map((a) => a.coingeckoId).join(',')
-        const res = await fetch(
-          `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`,
-        )
+        const res = await fetch(`${API_URL}/api/markets/prices`)
         if (!res.ok) throw new Error('Request failed')
         const data = (await res.json()) as PricesById
         if (!cancelled) {
