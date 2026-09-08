@@ -46,8 +46,13 @@ function WalletOrb() {
 
 function Scene3D() {
   return (
-    <div className="h-[420px] w-full sm:h-[520px]">
-      <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
+    <div className="relative h-[420px] w-full sm:h-[520px]">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/25 blur-[90px] sm:h-96 sm:w-96" />
+      <Canvas
+        camera={{ position: [0, 0, 5], fov: 45 }}
+        className="relative"
+        style={{ filter: 'blur(0.6px)' }}
+      >
         <ambientLight intensity={0.6} />
         <pointLight position={[5, 5, 5]} intensity={1.2} color="#34d399" />
         <pointLight position={[-5, -3, -5]} intensity={0.6} color="#22d3ee" />
