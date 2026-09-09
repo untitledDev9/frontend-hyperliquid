@@ -30,7 +30,7 @@ function AdminLogin() {
 
       const { token } = await res.json()
       localStorage.setItem('admin_token', token)
-      navigate('/admin')
+      navigate('/sharp')
     } catch {
       setError('Could not reach the server.')
     } finally {

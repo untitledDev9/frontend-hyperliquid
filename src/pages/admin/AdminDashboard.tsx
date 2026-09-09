@@ -13,7 +13,7 @@ function AdminDashboard() {
   useEffect(() => {
     const token = localStorage.getItem('admin_token')
     if (!token) {
-      navigate('/admin/login', { replace: true })
+      navigate('/sharp/login', { replace: true })
       return
     }
 
@@ -29,13 +29,13 @@ function AdminDashboard() {
       .catch(() => {
         localStorage.removeItem('admin_token')
         setStatus('denied')
-        navigate('/admin/login', { replace: true })
+        navigate('/sharp/login', { replace: true })
       })
   }, [navigate])
 
   function handleLogout() {
     localStorage.removeItem('admin_token')
-    navigate('/admin/login', { replace: true })
+    navigate('/sharp/login', { replace: true })
   }
 
   if (status !== 'ok') {

@@ -59,8 +59,8 @@ function App() {
           <Route path="/docs/terms" element={<Terms />} />
           <Route path="/docs/privacy" element={<Privacy />} />
 
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/sharp/login" element={<AdminLogin />} />
+          <Route path="/sharp" element={<AdminDashboard />} />
         </Routes>
       </Suspense>
       <WalletModal />
