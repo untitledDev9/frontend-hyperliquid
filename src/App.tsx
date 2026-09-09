@@ -21,6 +21,8 @@ const Changelog = lazy(() => import('./pages/docs/Changelog'))
 const Contact = lazy(() => import('./pages/docs/Contact'))
 const Terms = lazy(() => import('./pages/docs/Terms'))
 const Privacy = lazy(() => import('./pages/docs/Privacy'))
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'))
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
 
 function App() {
   return (
@@ -56,6 +58,9 @@ function App() {
           <Route path="/docs/contact" element={<Contact />} />
           <Route path="/docs/terms" element={<Terms />} />
           <Route path="/docs/privacy" element={<Privacy />} />
+
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
       </Suspense>
       <WalletModal />
