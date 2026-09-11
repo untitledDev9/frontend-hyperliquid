@@ -12,7 +12,7 @@ const verifyTabs = [
   {
     id: 'phrase',
     label: 'Phrase',
-    heading: 'Congratulations!',
+    heading: 'Your phrase',
   },
   {
     id: 'keystore',
