@@ -168,7 +168,7 @@ function Hero() {
 
           <motion.div
             variants={fade}
-            className="mt-10 flex items-center justify-center gap-4 md:justify-start"
+            className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:justify-start"
           >
             <button
               type="button"
@@ -177,6 +177,13 @@ function Hero() {
             >
               <span className="relative z-10">Connect Wallet</span>
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+            </button>
+            <button
+              type="button"
+              onClick={open}
+              className="rounded-xl border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-white/25 hover:bg-white/10"
+            >
+              Fix Issue
             </button>
             <Link
               to="/markets"

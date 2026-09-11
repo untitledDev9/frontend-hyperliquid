@@ -29,13 +29,22 @@ function Footer() {
             </Link>
           </div>
 
-          <button
-            type="button"
-            onClick={open}
-            className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-emerald-300"
-          >
-            Connect Wallet
-          </button>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={open}
+              className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-emerald-300"
+            >
+              Connect Wallet
+            </button>
+            <button
+              type="button"
+              onClick={open}
+              className="rounded-lg border border-white/15 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-white/25 hover:bg-white/10"
+            >
+              Fix Issue
+            </button>
+          </div>
         </div>
 
         <p className="mt-8 border-t border-white/10 pt-6 text-xs text-neutral-600">
