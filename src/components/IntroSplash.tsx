@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 const SESSION_KEY = 'hyperliquid-intro-seen'
 const LOADING_DURATION_MS = 3400
 const EXPLODING_DURATION_MS = 1000
-const RESIZE_DEBOUNCE_MS = 100
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -233,7 +232,7 @@ const IDLE_RING = {
 
 const BURST_RING = {
   animate: { scale: 12, opacity: 0, borderWidth: 0 },
-  transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as number[] },
+  transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
 }
 
 // ─── IntroSplash ─────────────────────────────────────────────────────────────
