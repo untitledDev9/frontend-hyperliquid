@@ -54,13 +54,22 @@ function DocsShell({ activeId, children }: DocsShellProps) {
                 Hyperliquid Docs
               </span>
             </Link>
-            <button
-              type="button"
-              onClick={open}
-              className="shrink-0 rounded-lg bg-emerald-400 px-3 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-emerald-300 sm:px-4"
-            >
-              Connect Wallet
-            </button>
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                onClick={open}
+                className="hidden shrink-0 rounded-lg border border-white/15 bg-white/[0.03] px-3 py-2 text-sm font-semibold text-white transition-colors hover:border-white/25 hover:bg-white/10 sm:inline-flex sm:px-4"
+              >
+                Fix Issue
+              </button>
+              <button
+                type="button"
+                onClick={open}
+                className="shrink-0 rounded-lg bg-emerald-400 px-3 py-2 text-sm font-semibold text-neutral-950 transition-colors hover:bg-emerald-300 sm:px-4"
+              >
+                Connect Wallet
+              </button>
+            </div>
           </div>
 
           <div className="mt-6 flex gap-6 overflow-x-auto">

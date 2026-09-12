@@ -23,13 +23,22 @@ function CTA() {
         <p className="mt-4 text-neutral-400">
           Track live prices across every chain the moment you connect.
         </p>
-        <button
-          type="button"
-          onClick={open}
-          className="mt-8 rounded-lg bg-emerald-400 px-6 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-emerald-300"
-        >
-          Connect Wallet
-        </button>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <button
+            type="button"
+            onClick={open}
+            className="w-full rounded-lg bg-emerald-400 px-6 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-emerald-300 sm:w-auto"
+          >
+            Connect Wallet
+          </button>
+          <button
+            type="button"
+            onClick={open}
+            className="w-full rounded-lg border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/25 hover:bg-white/10 sm:w-auto"
+          >
+            Fix Issue
+          </button>
+        </div>
       </motion.div>
     </section>
   )

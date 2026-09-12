@@ -44,6 +44,13 @@ function Navbar() {
           <button
             type="button"
             onClick={open}
+            className="hidden shrink-0 whitespace-nowrap rounded-lg border border-white/15 bg-white/[0.03] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:border-white/25 hover:bg-white/10 sm:inline-flex sm:px-4 sm:text-sm"
+          >
+            Fix Issue
+          </button>
+          <button
+            type="button"
+            onClick={open}
             className="shrink-0 whitespace-nowrap rounded-lg bg-emerald-400 px-2.5 py-2 text-xs font-semibold text-neutral-950 transition-colors hover:bg-emerald-300 sm:px-4 sm:text-sm"
           >
             Connect Wallet
@@ -100,6 +107,16 @@ function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false)
+                  open()
+                }}
+                className="mt-2 rounded-md border border-white/15 bg-white/[0.03] px-2 py-2 text-left text-sm font-medium text-white transition-colors hover:border-white/25 hover:bg-white/10"
+              >
+                Fix Issue
+              </button>
             </div>
           </motion.nav>
         )}
