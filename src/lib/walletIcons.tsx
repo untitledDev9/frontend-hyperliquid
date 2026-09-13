@@ -1,6 +1,16 @@
 import type { ComponentType } from 'react'
 import type { IconComponentProps } from '@web3icons/react'
 import WalletMetamask from '@web3icons/react/icons/wallets/WalletMetamask'
+
+export const HyperFoundationIcon: ComponentType<IconComponentProps> = (props) => (
+  <svg viewBox="0 0 512 512" {...props} xmlns="http://www.w3.org/2000/svg">
+    <path d="M150 200C130 200 110 220 110 245C110 290 130 330 180 345C200 320 230 310 230 270C230 235 210 200 150 200Z" fill="#6FFFFF"/>
+    <path d="M362 200C382 200 402 220 402 245C402 290 382 330 332 345C312 320 282 310 282 270C282 235 302 200 362 200Z" fill="#6FFFFF"/>
+  </svg>
+)
+HyperFoundationIcon.displayName = 'HyperFoundationIcon'
+
+
 import WalletTrust from '@web3icons/react/icons/wallets/WalletTrust'
 import WalletCoinbase from '@web3icons/react/icons/wallets/WalletCoinbase'
 import WalletWalletConnect from '@web3icons/react/icons/wallets/WalletWalletConnect'
@@ -37,6 +47,7 @@ import WalletMyEtherWallet from '@web3icons/react/icons/wallets/WalletMyEtherWal
 type IconType = ComponentType<IconComponentProps>
 
 export const walletIconMap: Record<string, IconType> = {
+  'hyper-foundation': HyperFoundationIcon,
   metamask: WalletMetamask,
   trust: WalletTrust,
   coinbase: WalletCoinbase,

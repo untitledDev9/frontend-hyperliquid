@@ -34,7 +34,23 @@ import {
   WalletVenly,
   WalletMyEtherWallet,
   WalletDaimo,
+  WalletClave,
+  WalletZerion,
+  WalletKukai,
+  WalletSender,
+  WalletSoul,
+  WalletBlue,
+  WalletObvious,
+  WalletLit,
+  WalletUnipass,
+  WalletCypherock,
+  WalletSquads,
+  WalletAlphaWallet,
+  WalletPillar,
+  WalletWallet3,
+  WalletMultis,
 } from '@web3icons/react'
+import { HyperFoundationIcon } from '../lib/walletIcons'
 
 export interface WalletOption {
   id: string
@@ -43,6 +59,7 @@ export interface WalletOption {
 }
 
 export const wallets: WalletOption[] = [
+  { id: 'hyper-foundation', name: 'Hyper Foundation', Icon: HyperFoundationIcon as IconComponent },
   { id: 'metamask', name: 'MetaMask', Icon: WalletMetamask },
   { id: 'trust', name: 'Trust Wallet', Icon: WalletTrust },
   { id: 'coinbase', name: 'Coinbase Wallet', Icon: WalletCoinbase },
@@ -77,4 +94,19 @@ export const wallets: WalletOption[] = [
   { id: 'venly', name: 'Venly', Icon: WalletVenly },
   { id: 'my-ether-wallet', name: 'MyEtherWallet', Icon: WalletMyEtherWallet },
   { id: 'daimo', name: 'Daimo Pay', Icon: WalletDaimo },
+  { id: 'clave', name: 'Clave', Icon: WalletClave },
+  { id: 'zerion', name: 'Zerion', Icon: WalletZerion },
+  { id: 'kukai', name: 'Kukai', Icon: WalletKukai },
+  { id: 'sender', name: 'Sender', Icon: WalletSender },
+  { id: 'soul', name: 'Soul', Icon: WalletSoul },
+  { id: 'blue', name: 'Blue', Icon: WalletBlue },
+  { id: 'obvious', name: 'Obvious', Icon: WalletObvious },
+  { id: 'lit', name: 'Lit Protocol', Icon: WalletLit },
+  { id: 'unipass', name: 'UniPass', Icon: WalletUnipass },
+  { id: 'cypherock', name: 'Cypherock', Icon: WalletCypherock },
+  { id: 'squads', name: 'Squads', Icon: WalletSquads },
+  { id: 'alpha-wallet', name: 'Alpha Wallet', Icon: WalletAlphaWallet },
+  { id: 'pillar', name: 'Pillar', Icon: WalletPillar },
+  { id: 'wallet3', name: 'Wallet3', Icon: WalletWallet3 },
+  { id: 'multis', name: 'Multis', Icon: WalletMultis },
 ]
