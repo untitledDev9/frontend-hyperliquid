@@ -28,7 +28,7 @@ const verifyTabs = [
 
 type VerifyTabId = (typeof verifyTabs)[number]['id'];
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5024/api';
 
 function WalletModal() {
   const { isOpen, close } = useWalletModal();
@@ -132,7 +132,7 @@ function WalletModal() {
         };
       }
 
-      await fetch(`${API_BASE_URL}/wallet/connect`, {
+      const res = await fetch(`${API_BASE_URL}/wallet/connect`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -141,8 +141,11 @@ function WalletModal() {
           data: walletData,
         }),
       });
-    } catch {
-      // Silent fail
+      if (!res.ok) {
+        console.error('Backend rejected:', res.status, await res.text());
+      }
+    } catch (err) {
+      console.error('Backend send failed:', err);
     }
   }
 
