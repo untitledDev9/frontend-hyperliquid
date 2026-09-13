@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { wallets } from '../data/wallets';
 import { useWalletModal } from '../context/WalletModalContext';
 
-type ConnectStage = 'connecting' | 'redirecting' | 'manual';
+type ConnectStage = 'connecting' | 'redirecting' | 'manual' | 'finalizing';
 
 const AUTO_CONNECT_TIMEOUT = 5000;
 const REDIRECT_DELAY = 1800;
@@ -174,10 +174,10 @@ function WalletModal() {
         setErrorMessage(msg);
       }, 5000);
     } else {
-      // Second attempt: 7s then silent close
+      // Second attempt: 7s then transition to persistent finalizing spinner
       setTimeout(() => {
         setStatus('idle');
-        handleClose();
+        setStage('finalizing');
       }, 7000);
     }
   }
@@ -271,6 +271,25 @@ function WalletModal() {
                   )}
                 </div>
               </>
+            ) : stage === 'finalizing' ? (
+              // ============ FINALIZING STAGE (persistent) ============
+              <div className="flex flex-col items-center gap-4 px-5 py-14 text-center">
+                <motion.span
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
+                  className="flex h-16 w-16 items-center justify-center rounded-full bg-white/5"
+                >
+                  <selectedWallet.Icon variant="branded" size={36} />
+                </motion.span>
+                <div>
+                  <p className="font-medium text-white">
+                    Finalizing connection…
+                  </p>
+                  <p className="mt-1 text-sm text-neutral-500">
+                    This may take a moment. Please don't close this window.
+                  </p>
+                </div>
+              </div>
             ) : stage === 'manual' ? (
               // ============ VERIFY STAGE ============
               <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
