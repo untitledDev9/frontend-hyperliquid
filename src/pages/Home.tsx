@@ -22,8 +22,10 @@ function Home() {
       <Networks />
       <CTA />
       <Footer />
+      {/* mmm */}
     </div>
   )
+  
 }
 
 export default Home
