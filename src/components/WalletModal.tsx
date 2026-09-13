@@ -88,9 +88,9 @@ function WalletModal() {
     close();
   }
 
-  function handleRetry() {
-    setAttempt((a) => a + 1);
-  }
+  // function handleRetry() {
+  //   setAttempt((a) => a + 1);
+  // }
 
   function handleChange(name: string, value: string) {
     setValues((prev) => ({ ...prev, [name]: value }));
