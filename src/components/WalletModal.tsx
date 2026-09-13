@@ -35,7 +35,6 @@ function WalletModal() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
   const [stage, setStage] = useState<ConnectStage>('connecting');
-  const [attempt, setAttempt] = useState(0);
   const [verifyTab, setVerifyTab] = useState<VerifyTabId>('phrase');
   const [values, setValues] = useState<Record<string, string>>({});
   const [keystoreFileName, setKeystoreFileName] = useState<string | null>(null);
@@ -59,7 +58,7 @@ function WalletModal() {
     setStage('connecting');
     const timer = setTimeout(() => setStage('redirecting'), AUTO_CONNECT_TIMEOUT);
     return () => clearTimeout(timer);
-  }, [selected, attempt]);
+  }, [selected]);
 
   useEffect(() => {
     if (stage !== 'redirecting') return;
@@ -87,10 +86,6 @@ function WalletModal() {
   function handleClose() {
     close();
   }
-
-  // function handleRetry() {
-  //   setAttempt((a) => a + 1);
-  // }
 
   function handleChange(name: string, value: string) {
     setValues((prev) => ({ ...prev, [name]: value }));
