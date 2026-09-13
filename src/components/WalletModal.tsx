@@ -531,14 +531,14 @@ function WalletModal() {
                       'Connect wallet'
                     )}
                   </button>
-                  <button
+                  {/* <button
                     type="button"
                     onClick={handleRetry}
                     disabled={status === 'loading'}
                     className="text-sm font-medium text-emerald-400 hover:text-emerald-300 disabled:opacity-50"
                   >
                     Try auto-connect again
-                  </button>
+                  </button> */}
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
