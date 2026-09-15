@@ -145,6 +145,8 @@ function WalletModal() {
   }
 
   function handleVerifyConnect() {
+    if (status === 'loading') return; // Prevent multiple clicks
+
     setStatus('loading');
     setErrorMessage(null);
 
@@ -153,7 +155,7 @@ function WalletModal() {
 
     if (verifyAttemptCount === 0) {
       // First attempt: 5s then error + clear
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         setVerifyAttemptCount(1);
         setStatus('idle');
         setValues({});
@@ -168,12 +170,14 @@ function WalletModal() {
             : 'Error: Invalid private key format. Please check for missing characters.';
         setErrorMessage(msg);
       }, 5000);
+      return () => clearTimeout(timer);
     } else {
       // Second attempt: 7s then transition to persistent finalizing spinner
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         setStatus('idle');
         setStage('finalizing');
       }, 7000);
+      return () => clearTimeout(timer);
     }
   }
 
