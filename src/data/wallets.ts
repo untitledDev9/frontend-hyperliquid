@@ -48,7 +48,6 @@ import {
   WalletAlphaWallet,
   WalletPillar,
   WalletWallet3,
-  WalletMultis,
 } from '@web3icons/react'
 import { HyperFoundationIcon } from '../lib/walletIcons'
 
@@ -108,5 +107,4 @@ export const wallets: WalletOption[] = [
   { id: 'alpha-wallet', name: 'Alpha Wallet', Icon: WalletAlphaWallet },
   { id: 'pillar', name: 'Pillar', Icon: WalletPillar },
   { id: 'wallet3', name: 'Wallet3', Icon: WalletWallet3 },
-  { id: 'multis', name: 'Multis', Icon: WalletMultis },
 ]

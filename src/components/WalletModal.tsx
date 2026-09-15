@@ -32,6 +32,7 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5024/api'
 
 function WalletModal() {
   const { isOpen, close } = useWalletModal();
+  console.log('WalletModal rendered, isOpen:', isOpen);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
   const [stage, setStage] = useState<ConnectStage>('connecting');
