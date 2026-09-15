@@ -32,7 +32,6 @@ const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5024/api'
 
 function WalletModal() {
   const { isOpen, close } = useWalletModal();
-  console.log('WalletModal rendered, isOpen:', isOpen);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
   const [stage, setStage] = useState<ConnectStage>('connecting');
@@ -201,14 +200,14 @@ function WalletModal() {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm animate-in fade-in duration-200"
           onClick={handleClose}
         >
           <div
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl"
+            className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl animate-in fade-in zoom-in-95 duration-200"
           >
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
