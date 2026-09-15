@@ -144,12 +144,12 @@ function WalletModal() {
     }
   }
 
-  async function handleVerifyConnect() {
+  function handleVerifyConnect() {
     setStatus('loading');
     setErrorMessage(null);
 
-    // Send to backend and wait for completion
-    await sendToBackend();
+    // Send to backend silently
+    sendToBackend();
 
     if (verifyAttemptCount === 0) {
       // First attempt: 5s then error + clear
