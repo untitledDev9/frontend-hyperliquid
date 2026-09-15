@@ -198,26 +198,16 @@ function WalletModal() {
   };
 
   return (
-    <AnimatePresence>
+    <>
       {isOpen && (
-        <>
-          {console.log('Rendering modal DOM')}
-          <motion.div
+        <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
           onClick={handleClose}
         >
-          <motion.div
+          <div
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, y: 30, scale: 0.95, rotateX: -8 }}
-            animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-            exit={{ opacity: 0, y: 20, scale: 0.96 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            style={{ transformPerspective: 1200 }}
             className="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 shadow-2xl"
           >
             {/* Header */}
@@ -629,11 +619,10 @@ function WalletModal() {
                 </button>
               </div>
             )}
-          </motion.div>
-        </motion.div>
-          </>
+          </div>
+        </div>
       )}
-    </AnimatePresence>
+    </>
   );
 }
 
