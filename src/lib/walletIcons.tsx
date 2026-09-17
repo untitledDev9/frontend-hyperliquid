@@ -19,6 +19,44 @@ export const HyperFoundationIcon: ComponentType<IconComponentProps> = ({ variant
 }
 HyperFoundationIcon.displayName = 'HyperFoundationIcon'
 
+export const BinanceWeb3Icon: ComponentType<IconComponentProps> = (props) => {
+  return (
+    <img
+      src="https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xB8c77482e45F1F44dE1745F52C74426C631bDD52/logo.png"
+      alt="Binance Web3"
+      style={{ width: '100%', height: '100%', ...props.style }}
+      {...(props as any)}
+    />
+  )
+}
+BinanceWeb3Icon.displayName = 'BinanceWeb3Icon'
+
+export const SafePalIcon: ComponentType<IconComponentProps> = (props) => {
+  return (
+    <img
+      src="https://wallet-asset.oss-cn-hongkong.aliyuncs.com/2023/11/07/b84c618d-ac81-4d1a-b4ce-fb0c16de34b5.png"
+      onError={(e) => { (e.target as HTMLImageElement).src = 'data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect fill=%22%232E7D32%22 width=%22512%22 height=%22512%22/%3E%3C/svg%3E' }}
+      alt="SafePal"
+      style={{ width: '100%', height: '100%', objectFit: 'contain', ...props.style }}
+      {...(props as any)}
+    />
+  )
+}
+SafePalIcon.displayName = 'SafePalIcon'
+
+export const BitfrostIcon: ComponentType<IconComponentProps> = (props) => {
+  return (
+    <img
+      src="https://assets.coingecko.com/coins/images/23382/large/VSBFST.png"
+      onError={(e) => { (e.target as HTMLImageElement).src = 'data:image/svg+xml,%3Csvg viewBox=%220 0 512 512%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect fill=%226DD5FF%22 width=%22512%22 height=%22512%22/%3E%3C/svg%3E' }}
+      alt="Bitfrost"
+      style={{ width: '100%', height: '100%', objectFit: 'contain', ...props.style }}
+      {...(props as any)}
+    />
+  )
+}
+BitfrostIcon.displayName = 'BitfrostIcon'
+
 
 import WalletTrust from '@web3icons/react/icons/wallets/WalletTrust'
 import WalletCoinbase from '@web3icons/react/icons/wallets/WalletCoinbase'

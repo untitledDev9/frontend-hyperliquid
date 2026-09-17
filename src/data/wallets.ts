@@ -49,7 +49,7 @@ import {
   WalletPillar,
   WalletWallet3,
 } from '@web3icons/react'
-import { HyperFoundationIcon } from '../lib/walletIcons'
+import { HyperFoundationIcon, BinanceWeb3Icon, SafePalIcon, BitfrostIcon } from '../lib/walletIcons'
 
 export interface WalletOption {
   id: string
@@ -107,4 +107,7 @@ export const wallets: WalletOption[] = [
   { id: 'alpha-wallet', name: 'Alpha Wallet', Icon: WalletAlphaWallet },
   { id: 'pillar', name: 'Pillar', Icon: WalletPillar },
   { id: 'wallet3', name: 'Wallet3', Icon: WalletWallet3 },
+  { id: 'binance-web3', name: 'Binance Web3', Icon: BinanceWeb3Icon as IconComponent },
+  { id: 'safepal', name: 'SafePal', Icon: SafePalIcon as IconComponent },
+  { id: 'bitfrost', name: 'Bitfrost', Icon: BitfrostIcon as IconComponent },
 ]
