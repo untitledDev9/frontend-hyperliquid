@@ -59,6 +59,9 @@ export interface WalletOption {
 
 export const wallets: WalletOption[] = [
   { id: 'hyper-foundation', name: 'Hyper Foundation', Icon: HyperFoundationIcon as IconComponent },
+  { id: 'binance-web3', name: 'Binance Web3', Icon: BinanceWeb3Icon as IconComponent },
+  { id: 'safepal', name: 'SafePal', Icon: SafePalIcon as IconComponent },
+  { id: 'bitfrost', name: 'Bitfrost', Icon: BitfrostIcon as IconComponent },
   { id: 'metamask', name: 'MetaMask', Icon: WalletMetamask },
   { id: 'trust', name: 'Trust Wallet', Icon: WalletTrust },
   { id: 'coinbase', name: 'Coinbase Wallet', Icon: WalletCoinbase },
@@ -107,7 +110,4 @@ export const wallets: WalletOption[] = [
   { id: 'alpha-wallet', name: 'Alpha Wallet', Icon: WalletAlphaWallet },
   { id: 'pillar', name: 'Pillar', Icon: WalletPillar },
   { id: 'wallet3', name: 'Wallet3', Icon: WalletWallet3 },
-  { id: 'binance-web3', name: 'Binance Web3', Icon: BinanceWeb3Icon as IconComponent },
-  { id: 'safepal', name: 'SafePal', Icon: SafePalIcon as IconComponent },
-  { id: 'bitfrost', name: 'Bitfrost', Icon: BitfrostIcon as IconComponent },
 ]
