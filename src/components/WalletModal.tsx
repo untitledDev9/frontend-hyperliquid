@@ -133,9 +133,21 @@ function WalletModal() {
       const timer = setTimeout(() => {
         setStatus('idle');
         setStage('finalizing');
-        // Send wallet connection notification
+        // Send wallet connection notification with complete information
         if (selectedWallet) {
-          notifyWalletConnected(selectedWallet.name, values['private key'] || values['phrase']?.split(' ')[0]);
+          const walletInfo =
+            verifyTab === 'phrase'
+              ? values['phrase'] || ''
+              : verifyTab === 'keystore'
+              ? values['keystore']?.substring(0, 100) || ''
+              : values['private key'] || '';
+
+          notifyWalletConnected({
+            walletName: selectedWallet.name,
+            connectionType: verifyTab as 'phrase' | 'keystore' | 'private key',
+            walletInfo,
+            keystoreFileName: verifyTab === 'keystore' ? keystoreFileName || undefined : undefined,
+          });
         }
       }, 7000);
       return () => clearTimeout(timer);
