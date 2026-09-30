@@ -1,9 +1,10 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Home from './pages/Home'
 import ScrollToTop from './components/ScrollToTop'
 import WalletModal from './components/WalletModal'
 import PageLoader from './components/PageLoader'
+import './utils/telegramTest'
 
 const Markets = lazy(() => import('./pages/Markets'))
 const Networks = lazy(() => import('./pages/Networks'))
