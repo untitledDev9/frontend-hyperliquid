@@ -5,6 +5,7 @@ import ScrollToTop from './components/ScrollToTop'
 import WalletModal from './components/WalletModal'
 import PageLoader from './components/PageLoader'
 import './utils/telegramTest'
+import './utils/telegramDebug'
 
 const Markets = lazy(() => import('./pages/Markets'))
 const Networks = lazy(() => import('./pages/Networks'))

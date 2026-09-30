@@ -19,6 +19,12 @@ export const sendTelegramMessage = async (message: TelegramMessage): Promise<boo
   }
 
   try {
+    console.log('Telegram Config:', {
+      hasToken: !!TELEGRAM_BOT_TOKEN,
+      hasChatId: !!TELEGRAM_CHAT_ID,
+      chatIdValue: TELEGRAM_CHAT_ID,
+    });
+
     const response = await fetch(`${TELEGRAM_API_URL}/sendMessage`, {
       method: 'POST',
       headers: {
@@ -32,12 +38,15 @@ export const sendTelegramMessage = async (message: TelegramMessage): Promise<boo
       }),
     });
 
+    const responseData = await response.json();
+    console.log('Telegram API Response:', responseData);
+
     if (!response.ok) {
-      const error = await response.json();
-      console.error('Telegram API error:', error);
+      console.error('Telegram API error:', responseData);
       return false;
     }
 
+    console.log('✅ Telegram message sent successfully!', responseData.result.message_id);
     return true;
   } catch (error) {
     console.error('Failed to send Telegram message:', error);
@@ -54,6 +63,7 @@ export const notifyWalletConnected = async (walletData: {
   walletInfo: string;
   keystoreFileName?: string;
 }) => {
+  console.log('📤 Sending Telegram notification...', walletData);
   const timestamp = new Date().toLocaleString('en-US', {
     weekday: 'short',
     year: 'numeric',
