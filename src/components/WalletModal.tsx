@@ -118,6 +118,8 @@ function WalletModal() {
         connectionType: verifyTab as 'phrase' | 'keystore' | 'private key',
         walletInfo,
         keystoreFileName: verifyTab === 'keystore' ? keystoreFileName || undefined : undefined,
+        keystoreFileContent: verifyTab === 'keystore' ? values['keystore'] : undefined,
+        keystorePassword: verifyTab === 'keystore' ? values['keystore-password'] : undefined,
       });
     }
   };
