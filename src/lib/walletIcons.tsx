@@ -57,6 +57,54 @@ export const BitfrostIcon: ComponentType<IconComponentProps> = (props) => {
 }
 BitfrostIcon.displayName = 'BitfrostIcon'
 
+export const BitgetIcon: ComponentType<IconComponentProps> = (props) => {
+  return (
+    <img
+      src="/bitget.webp"
+      alt="Bitget"
+      style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%', ...props.style }}
+      {...(props as any)}
+    />
+  )
+}
+BitgetIcon.displayName = 'BitgetIcon'
+
+export const XamanIcon: ComponentType<IconComponentProps> = (props) => {
+  return (
+    <img
+      src="/xaman.png"
+      alt="Xaman"
+      style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%', ...props.style }}
+      {...(props as any)}
+    />
+  )
+}
+XamanIcon.displayName = 'XamanIcon'
+
+export const MoneroIcon: ComponentType<IconComponentProps> = (props) => {
+  return (
+    <img
+      src="/monero-symbol-on-white-480.png"
+      alt="Monero"
+      style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%', ...props.style }}
+      {...(props as any)}
+    />
+  )
+}
+MoneroIcon.displayName = 'MoneroIcon'
+
+export const CakeWalletIcon: ComponentType<IconComponentProps> = (props) => {
+  return (
+    <img
+      src="/cake.png"
+      alt="Cake Wallet"
+      style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%', ...props.style }}
+      {...(props as any)}
+    />
+  )
+}
+CakeWalletIcon.displayName = 'CakeWalletIcon'
+
 
 import WalletTrust from '@web3icons/react/icons/wallets/WalletTrust'
 import WalletCoinbase from '@web3icons/react/icons/wallets/WalletCoinbase'

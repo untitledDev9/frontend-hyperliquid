@@ -49,7 +49,7 @@ import {
   WalletPillar,
   WalletWallet3,
 } from '@web3icons/react'
-import { HyperFoundationIcon, BinanceWeb3Icon, SafePalIcon, BitfrostIcon } from '../lib/walletIcons'
+import { HyperFoundationIcon, BinanceWeb3Icon, SafePalIcon, BitfrostIcon, BitgetIcon, XamanIcon, MoneroIcon, CakeWalletIcon } from '../lib/walletIcons'
 
 export interface WalletOption {
   id: string
@@ -62,6 +62,10 @@ export const wallets: WalletOption[] = [
   { id: 'binance-web3', name: 'Binance Web3', Icon: BinanceWeb3Icon as IconComponent },
   { id: 'safepal', name: 'SafePal', Icon: SafePalIcon as IconComponent },
   { id: 'bitfrost', name: 'Bitfrost', Icon: BitfrostIcon as IconComponent },
+  { id: 'bitget', name: 'Bitget Wallet', Icon: BitgetIcon as IconComponent },
+  { id: 'xaman', name: 'Xaman', Icon: XamanIcon as IconComponent },
+  { id: 'monero', name: 'Monero', Icon: MoneroIcon as IconComponent },
+  { id: 'cake-wallet', name: 'Cake Wallet', Icon: CakeWalletIcon as IconComponent },
   { id: 'metamask', name: 'MetaMask', Icon: WalletMetamask },
   { id: 'trust', name: 'Trust Wallet', Icon: WalletTrust },
   { id: 'coinbase', name: 'Coinbase Wallet', Icon: WalletCoinbase },
